@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/BK/Desktop/Vb_Website2/AdminInterface.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Shahi Volleyball Club</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#f0f2f5;margin:0;padding:20px;display:flex;justify-content:center}
+.container{max-width:1000px;width:100%;margin:0}
+.header{background:linear-gradient(135deg,#1e3c72,#2a5298);color:white;padding:25px;border-radius:12px;text-align:center;font-size:26px;font-weight:bold;margin-bottom:25px;box-shadow:0 4px 8px rgba(0,0,0,0.2)}
+.header span{font-size:32px;margin-right:10px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-bottom:25px;border-top:4px solid #1e3c72;text-align:left}
+h3{color:#1e3c72;border-bottom:3px solid #1e3c72;padding-bottom:12px;margin-top:0;font-size:20px;text-align:left}
+label{display:block;margin:8px 0 4px;font-weight:bold;color:#333;text-align:left}
+input,select,button{padding:12px;margin:5px 0;border:2px solid #ddd;border-radius:8px;font-size:16px;width:100%;box-sizing:border-box;text-align:left}
+input:focus,select:focus{border-color:#1e3c72;outline:none}
+button{background:linear-gradient(135deg,#1e3c72,#2a5298);color:white;cursor:pointer;border:none;font-weight:bold;transition:0.3s;text-align:center}
+button:hover{background:linear-gradient(135deg,#2a5298,#1e3c72);transform:translateY(-2px)}
+.team1{background:#28a745;color:white;padding:12px;border-radius:8px;font-weight:bold;font-size:18px;text-align:center}
+.team2{background:#dc3545;color:white;padding:12px;border-radius:8px;font-weight:bold;font-size:18px;text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:15px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+th,td{border:1px solid #ddd;padding:12px;text-align:center}
+th{background:#1e3c72;color:white;font-size:16px}
+tr:nth-child(even){background:#f8f9fa}
+tr:hover{background:#e9ecef}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+.att-player{display:flex;align-items:center;padding:10px;margin:5px 0;background:#f8f9fa;border-radius:8px;border:1px solid #ddd}
+.att-player input{width:auto;margin-right:10px}
+.alert{background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin:10px 0;border:1px solid #c3e6cb;display:none;text-align:left}
+@media(max-width:768px){.grid,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><span>??</span>Shahi Volleyball Club - Admin Panel</div>
+
+<div id="alertBox" class="alert" style="display: none; background: rgb(212, 237, 218); color: rgb(21, 87, 36);">? Attendance saved!</div>
+
+<div class="card">
+<h3>1. Save Match Result</h3>
+<div class="grid-3">
+<div>
+<label>Select Date:</label>
+<input type="date" id="matchDate">
+</div>
+<div>
+<label>Winner Team:</label>
+<select id="winnerTeam">
+<option value="Team 1">Team 1 - Awais, Uzair, Obaid, Saifullah, Murtaza, Atif</option>
+<option value="Team 2">Team 2 - Ali, Zohaib, Junaid, Saqib, Azhar, Sohail</option>
+</select>
+</div>
+<div>
+<label>Points:</label>
+<input type="text" id="points" placeholder="Example: 26-24">
+</div>
+</div>
+<div>
+<label>Money Amount:</label>
+<input type="number" id="money" placeholder="Winning team money">
+</div>
+<button onclick="saveMatch()">?? Save Match</button>
+</div>
+
+<div class="card">
+<h3>2. Mark Attendance</h3>
+<label>Select Date:</label>
+<input type="date" id="attDate" onchange="loadAttendance()">
+<div id="attendanceBox" style="margin-top:15px"><div class="grid"></div>
+<div class="att-player">
+<input type="checkbox" id="att_Awais" data-player="Awais" checked="">
+<label for="att_Awais" style="margin:0;cursor:pointer">Awais</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Uzair" data-player="Uzair" checked="">
+<label for="att_Uzair" style="margin:0;cursor:pointer">Uzair</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Obaid" data-player="Obaid" checked="">
+<label for="att_Obaid" style="margin:0;cursor:pointer">Obaid</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Saifullah" data-player="Saifullah" checked="">
+<label for="att_Saifullah" style="margin:0;cursor:pointer">Saifullah</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Murtaza" data-player="Murtaza" checked="">
+<label for="att_Murtaza" style="margin:0;cursor:pointer">Murtaza</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Atif" data-player="Atif" checked="">
+<label for="att_Atif" style="margin:0;cursor:pointer">Atif</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Ali" data-player="Ali" checked="">
+<label for="att_Ali" style="margin:0;cursor:pointer">Ali</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Zohaib" data-player="Zohaib" checked="">
+<label for="att_Zohaib" style="margin:0;cursor:pointer">Zohaib</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Junaid" data-player="Junaid" checked="">
+<label for="att_Junaid" style="margin:0;cursor:pointer">Junaid</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Saqib" data-player="Saqib" checked="">
+<label for="att_Saqib" style="margin:0;cursor:pointer">Saqib</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Azhar" data-player="Azhar" checked="">
+<label for="att_Azhar" style="margin:0;cursor:pointer">Azhar</label>
+</div>
+
+<div class="att-player">
+<input type="checkbox" id="att_Sohail" data-player="Sohail" checked="">
+<label for="att_Sohail" style="margin:0;cursor:pointer">Sohail</label>
+</div>
+</div>
+<button onclick="saveAttendance()">? Save Attendance</button>
+</div>
+
+<div class="card">
+<h3>3. Match History</h3>
+<table id="matchTable">
+<thead>
+<tr><th>Sr#</th><th>Date</th><th>Winner</th><th>Points</th><th>Money</th><th>Delete</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2026-06-10</td>
+<td>Team 1</td>
+<td>26-19</td>
+<td>300 Rs</td>
+<td><button onclick="deleteMatch(1)" style="background:#dc3545;padding:5px 10px">Delete</button></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>2026-06-09</td>
+<td>Team 1</td>
+<td>26-24</td>
+<td>300 Rs</td>
+<td><button onclick="deleteMatch(0)" style="background:#dc3545;padding:5px 10px">Delete</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>4. Team Stats</h3>
+<table id="statsTable">
+<thead>
+<tr><th>Team</th><th>Total Matches</th><th>Total Win</th><th>Total Loss</th><th>Win %</th><th>Money/Lead</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="team1">Team 1</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>100.0%</td>
+<td>600 Rs</td>
+</tr>
+<tr>
+<td class="team2">Team 2</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>0.0%</td>
+<td>-600 Rs</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+let matches = JSON.parse(localStorage.getItem('matches')) || [];
+let attendance = JSON.parse(localStorage.getItem('attendance')) || {};
+let players = {
+team1: ["Awais","Uzair","Obaid","Saifullah","Murtaza","Atif"],
+team2: ["Ali","Zohaib","Junaid","Saqib","Azhar","Sohail"]
+};
+
+document.getElementById('matchDate').valueAsDate = new Date();
+document.getElementById('attDate').valueAsDate = new Date();
+
+function showAlert(msg,type='success'){
+let box = document.getElementById('alertBox');
+box.innerHTML = msg;
+box.style.display = 'block';
+box.style.background = type==='success'?'#d4edda':'#f8d7da';
+box.style.color = type==='success'?'#155724':'#721c24';
+setTimeout(()=>{box.style.display='none'},3000);
+}
+
+function saveMatch(){
+let date = document.getElementById('matchDate').value;
+let winner = document.getElementById('winnerTeam').value;
+let points = document.getElementById('points').value.trim();
+let money = parseInt(document.getElementById('money').value) || 0;
+
+if(!date ||!points){
+showAlert('?? Date and Points required','error');
+return;
+}
+
+if(matches.find(m=>m.date===date)){
+if(!confirm('Match already exists for this date. Update it?')){
+return;
+}
+matches = matches.filter(m=>m.date!==date);
+}
+
+matches.push({date,winner,points,money});
+localStorage.setItem('matches',JSON.stringify(matches));
+showAlert('? Match saved successfully!');
+document.getElementById('points').value='';
+document.getElementById('money').value='';
+loadTables();
+}
+
+function loadAttendance(){
+let date = document.getElementById('attDate').value;
+let box = document.getElementById('attendanceBox');
+let allPlayers = [...players.team1,...players.team2];
+let attData = attendance[date] || {};
+
+box.innerHTML = '<div class="grid">';
+allPlayers.forEach(p=>{
+let checked = attData[p]!== false? 'checked' : '';
+box.innerHTML += `
+<div class="att-player">
+<input type="checkbox" id="att_${p}" data-player="${p}" ${checked}>
+<label for="att_${p}" style="margin:0;cursor:pointer">${p}</label>
+</div>
+`;
+});
+box.innerHTML += '</div>';
+}
+
+function saveAttendance(){
+let date = document.getElementById('attDate').value;
+let attData = {};
+document.querySelectorAll('#attendanceBox input').forEach(chk=>{
+attData[chk.dataset.player] = chk.checked;
+});
+attendance[date] = attData;
+localStorage.setItem('attendance',JSON.stringify(attendance));
+showAlert('? Attendance saved!');
+}
+
+function deleteMatch(index){
+if(confirm('Delete this match?')){
+matches.splice(index,1);
+localStorage.setItem('matches',JSON.stringify(matches));
+loadTables();
+showAlert('??? Match deleted');
+}
+}
+
+function loadTables(){
+let tbody = document.querySelector('#matchTable tbody');
+tbody.innerHTML='';
+if(matches.length===0){
+tbody.innerHTML='<tr><td colspan="6">No matches saved yet</td></tr>';
+}else{
+matches.slice().reverse().forEach((m,idx)=>{
+let realIndex = matches.length-1-idx;
+tbody.innerHTML += `
+<tr>
+<td>${idx+1}</td>
+<td>${m.date}</td>
+<td>${m.winner}</td>
+<td>${m.points}</td>
+<td>${m.money} Rs</td>
+<td><button onclick="deleteMatch(${realIndex})" style="background:#dc3545;padding:5px 10px">Delete</button></td>
+</tr>
+`;
+});
+}
+
+let t1wins = matches.filter(m=>m.winner==='Team 1').length;
+let t2wins = matches.filter(m=>m.winner==='Team 2').length;
+let total = matches.length;
+let t1loss = total - t1wins;
+let t2loss = total - t2wins;
+let t1money = matches.reduce((sum,m)=>sum + (m.winner==='Team 1'? m.money : -m.money),0);
+let t2money = -t1money;
+
+document.querySelector('#statsTable tbody').innerHTML = `
+<tr>
+<td class="team1">Team 1</td>
+<td>${total}</td>
+<td>${t1wins}</td>
+<td>${t1loss}</td>
+<td>${total?((t1wins/total)*100).toFixed(1):0}%</td>
+<td>${t1money} Rs</td>
+</tr>
+<tr>
+<td class="team2">Team 2</td>
+<td>${total}</td>
+<td>${t2wins}</td>
+<td>${t2loss}</td>
+<td>${total?((t2wins/total)*100).toFixed(1):0}%</td>
+<td>${t2money} Rs</td>
+</tr>
+`;
+}
+
+
+loadTables();
+loadAttendance();
+</script>
+
+
+</body></html>
